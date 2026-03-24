@@ -1,54 +1,51 @@
-# select-player
+# Select Player
 
-This template should help get you started developing with Vue 3 in Vite.
+Select Player is a touch companion app for board games. Players place fingers on the screen, each finger gets a colored circle, and the app randomly picks one first player after a short countdown.
 
-## Recommended IDE Setup
+This project is used to explore agentic development and is as such mostly "vibe coded" and thus may have quality issues.
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+## Features
 
-## Recommended Browser Setup
+- Multi touch player detection with color coded circles
+- Automatic countdown after no new fingers are added
+- Random winner selection with clear visual focus
+- Reset when all fingers leave the screen
+- PWA support for installable, app like usage
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+## Tech Stack
 
-## Type Support for `.vue` Imports in TS
+- Vue 3 with Composition API and TypeScript
+- Vite for development and builds
+- Vitest for unit testing
+- vite-plugin-pwa for PWA support
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
+## Getting Started
 
-## Customize configuration
+1. Install prerequisites: Node.js 20.19 or newer, and npm.
+2. Install dependencies: `npm install`
+3. Start the development server: `npm run dev`
+4. Build for production: `npm run build`
+5. Preview the production build locally: `npm run preview`
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+## Scripts
 
-## Project Setup
+- `npm run dev` starts Vite dev server
+- `npm run build` runs type check and production build
+- `npm run build-only` runs Vite production build only
+- `npm run type-check` runs vue-tsc
+- `npm run test:unit` runs Vitest
+- `npm run lint` runs Oxlint and ESLint fix tasks
+- `npm run format` formats source files with oxfmt
 
-```sh
-npm install
-```
+## PWA Notes
 
-### Compile and Hot-Reload for Development
+- The app uses vite-plugin-pwa in generateSW mode
+- Build output includes a web app manifest and service worker
+- Installability can be checked in browser devtools under Application
+- Offline support caches app shell and static assets
 
-```sh
-npm run dev
-```
+## Development Tips
 
-### Type-Check, Compile and Minify for Production
-
-```sh
-npm run build
-```
-
-### Run Unit Tests with [Vitest](https://vitest.dev/)
-
-```sh
-npm run test:unit
-```
-
-### Lint with [ESLint](https://eslint.org/)
-
-```sh
-npm run lint
-```
+- Use a real touch device for interaction testing
+- Test with several fingers to validate timing and selection behavior
+- After PWA changes, rebuild and hard refresh to avoid stale service worker caches
