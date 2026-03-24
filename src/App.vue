@@ -1,10 +1,17 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import TouchPlayerPicker from './components/player-picker/TouchPlayerPicker.vue'
+</script>
 
 <template>
-  <h1>You did it!</h1>
-  <p>
-    Hello, world!
-  </p>
+  <TouchPlayerPicker />
 </template>
 
-<style scoped></style>
+<style scoped>
+:global(html),
+:global(body),
+:global(#app) {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+}
+</style>
